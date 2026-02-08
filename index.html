@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Craft - Ultimate Builder & Affiliate Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',   /* Royal Blue */
+                        secondary: '#4f46e5', /* Indigo */
+                        accent: '#06b6d4',    /* Cyan */
+                        surface: '#ffffff',
+                        background: '#f8fafc', /* Very Light Blue-Grey */
+                        textMain: '#1e293b',
+                        textSub: '#64748b'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                        'bounce-slight': 'bounceSlight 0.3s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        bounceSlight: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(0.95)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Custom Button Ripple Effect */
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-ripple::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease-out, height 0.6s ease-out;
+        }
+
+        .btn-ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Card Hover Effects */
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #2563eb;
+        }
+
+        /* Smooth Section Transitions */
+        .section-fade {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateX(120%);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid #f1f5f9;
+            pointer-events: auto;
+            min-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success i {
+            color: #10b981;
+        }
+
+        .toast-error i {
+            color: #ef4444;
+        }
+
+        .toast-info i {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="antialiased bg-background">
+
+    <div id="toast-container"></div>
+
+    <nav class="fixed w-full z-50 bg-surface/80 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="showSection('home')">
+                    <div class="bg-primary/10 p-2 rounded-lg mr-3">
+                        <i data-lucide="monitor" class="text-primary w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-textMain">PC<span
+                            class="text-primary">Craft</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <button onclick="showSection('home')"
+                            class="text-slate-900 hover:text-primary font-bold transition-colors">Home</button>
+                        <button onclick="showSection('builder')"
+                            class="text-slate-900 hover:text-primary font-bold transition-colors">Builder
+                            Tool</button>
+                        <button onclick="showSection('guides')"
+                            class="text-slate-900 hover:text-primary font-bold transition-colors">Part
+                            Reviews</button>
+                        <button onclick="showSection('learn')"
+                            class="text-slate-900 hover:text-primary font-bold transition-colors">Assembly
+                            Guide</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <button onclick="showSection('builder')"
+                        class="btn-ripple bg-primary hover:bg-blue-700 text-white px-6 py-2.5 rounded-full font-bold shadow-lg shadow-blue-500/30 transition-all transform hover:scale-105 active:scale-95 text-sm">
+                        Start Building
+                    </button>
+
+                    <!-- Auth Buttons -->
+                    <button id="loginBtn" onclick="toggleLoginModal()"
+                        class="text-textSub font-semibold hover:text-primary transition-colors">
+                        Login
+                    </button>
+                    <div id="userSection" class="hidden flex items-center gap-4">
+                        <button onclick="showHistory()"
+                            class="group relative flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-textSub hover:text-primary hover:bg-blue-50/80 transition-all duration-300 border border-transparent hover:border-blue-100 overflow-hidden">
+                            <span
+                                class="absolute inset-0 bg-blue-100/0 group-hover:bg-blue-100/30 transition-colors duration-300 rounded-full"></span>
+                            <i data-lucide="history"
+                                class="w-4 h-4 group-hover:rotate-[360deg] transition-transform duration-700 ease-in-out relative z-10"></i>
+                            <span class="relative z-10">My Builds</span>
+                        </button>
+                        <div class="relative group">
+                            <div
+                                class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 p-[2px] cursor-pointer">
+                                <img src="https://ui-avatars.com/api/?name=User&background=fff&color=2563eb" alt="User"
+                                    class="rounded-full w-full h-full object-cover border-2 border-white">
+                            </div>
+                            <!-- Dropdown -->
+                            <div
+                                class="absolute right-0 mt-2 w-48 bg-white border border-slate-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-right z-50">
+                                <div class="p-4 border-b border-slate-100">
+                                    <p class="text-xs text-textSub">Signed in as</p>
+                                    <p class="font-bold text-textMain truncate" id="userNameDisplay">user@example.com
+                                    </p>
+                                </div>
+                                <button onclick="logout()"
+                                    class="w-full text-left px-4 py-3 text-sm text-red-500 hover:bg-red-50 font-bold transition-colors rounded-b-xl">
+                                    Sign Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-10">
+
+        <section id="home" class="block section-fade min-h-[90vh]">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between mt-10">
+
+                <div class="md:w-1/2 text-center md:text-left z-10">
+                    <div
+                        class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-primary text-xs font-bold uppercase tracking-wide mb-6 border border-blue-100">
+                        <span class="mr-2">🇺🇸</span> For US & Global Builders
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight text-textMain mb-6">
+                        Build Your <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Dream
+                            PC</span> <br>
+                        Confidently.
+                    </h1>
+                    <p class="text-slate-900 text-lg md:text-xl max-w-lg mb-8 leading-relaxed font-bold">
+                        Don't know where to start? Our <span
+                            class="text-primary font-black underline decoration-primary/20">AI-driven tool</span>
+                        selects the best value parts for your budget from <span
+                            class="text-primary font-black underline decoration-primary/20">Amazon &
+                            Newegg</span>. No tech knowledge required.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <button onclick="showSection('builder')"
+                            class="btn-ripple px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-xl shadow-blue-600/20 hover:shadow-blue-600/40 transition-all flex items-center justify-center gap-2 text-lg">
+                            <i data-lucide="hammer"></i> Build Now
+                        </button>
+                        <button onclick="showSection('learn')"
+                            class="btn-ripple px-8 py-4 bg-white text-textMain border border-slate-200 rounded-xl font-bold hover:bg-slate-50 hover:border-slate-300 transition-all text-lg flex items-center justify-center gap-2">
+                            <i data-lucide="play-circle"></i> Watch Tutorial
+                        </button>
+                    </div>
+
+                    <div
+                        class="mt-12 flex items-center gap-6 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+                        <div class="flex -space-x-3">
+                            <img class="w-10 h-10 rounded-full border-2 border-white"
+                                src="https://ui-avatars.com/api/?name=John+D&background=random" alt="">
+                            <img class="w-10 h-10 rounded-full border-2 border-white"
+                                src="https://ui-avatars.com/api/?name=Sarah+M&background=random" alt="">
+                            <img class="w-10 h-10 rounded-full border-2 border-white"
+                                src="https://ui-avatars.com/api/?name=Alex+K&background=random" alt="">
+                        </div>
+                        <p class="text-sm text-textSub font-medium">Trusted by 10,000+ builders</p>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 h-[500px] relative mt-10 md:mt-0">
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-tr from-blue-400/20 to-cyan-300/20 rounded-full blur-3xl animate-pulse">
+                    </div>
+                    <div id="canvas-container" class="w-full h-full relative z-10 cursor-move"></div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-textMain">Why use PC Craft?</h2>
+                    <p class="text-textSub mt-2">We simplify the complex world of computer hardware.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="feature-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                        <div
+                            class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-primary mb-6">
+                            <i data-lucide="dollar-sign" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-textMain">Best Bang for Buck</h3>
+                        <p class="text-textSub leading-relaxed">We analyze thousands of prices daily to find components
+                            that offer the best performance per dollar.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                        <div
+                            class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-secondary mb-6">
+                            <i data-lucide="check-circle" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-textMain">Guaranteed Compatibility</h3>
+                        <p class="text-textSub leading-relaxed">Stop worrying if parts fit. Our algorithm ensures the
+                            CPU, Motherboard, and RAM work seamlessly together.</p>
+                    </div>
+                    <div class="feature-card bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                        <div
+                            class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-500 mb-6">
+                            <i data-lucide="book-open" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-textMain">Beginner Friendly</h3>
+                        <p class="text-textSub leading-relaxed">From jargon-free explanations to step-by-step assembly
+                            guides, we hold your hand through the process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="builder" class="hidden min-h-screen pt-10">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-10 section-fade">
+                    <span class="text-primary font-bold tracking-widest uppercase text-xs">Configurator</span>
+                    <h2 class="text-4xl font-bold text-textMain mt-2">Let's Build Your PC</h2>
+                    <p class="text-textSub mt-2">Select your preferences below to generate a custom parts list.</p>
+                </div>
+
+                <div
+                    class="bg-white p-8 md:p-12 rounded-3xl border border-slate-200 shadow-xl section-fade relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <!-- Budget -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-bold text-textMain uppercase tracking-wide">Your Budget
+                                (USD)</label>
+                            <div class="relative">
+                                <i data-lucide="wallet" class="absolute left-4 top-3.5 text-textSub w-5 h-5"></i>
+                                <select id="budgetSelect"
+                                    class="w-full bg-slate-50 border border-slate-200 text-textMain text-lg rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow cursor-pointer hover:bg-slate-100">
+                                    <option value="minimum">$200 - $300 (Media / Browsing)</option>
+                                    <option value="office">$300 - $500 (Home / Office)</option>
+                                    <option value="basic">$500 - $700 (Basic Gaming)</option>
+                                    <option value="entry">$700 - $900 (Entry Level)</option>
+                                    <option value="mid">$1000 - $1400 (Sweet Spot)</option>
+                                    <option value="high">$2000 - $2500 (High End)</option>
+                                    <option value="ultra">$3000+ (Extreme)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Use Case -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-bold text-textMain uppercase tracking-wide">Primary
+                                Use</label>
+                            <div class="relative">
+                                <i data-lucide="gamepad-2" class="absolute left-4 top-3.5 text-textSub w-5 h-5"></i>
+                                <select id="useSelect"
+                                    class="w-full bg-slate-50 border border-slate-200 text-textMain text-lg rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow cursor-pointer hover:bg-slate-100">
+                                    <option value="gaming">Pure Gaming (Max FPS)</option>
+                                    <option value="productivity">Work / Productivity / Editing</option>
+                                    <option value="stream">Streaming + Gaming</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- CPU Preference -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-bold text-textMain uppercase tracking-wide">CPU
+                                Preference</label>
+                            <div class="relative">
+                                <i data-lucide="cpu" class="absolute left-4 top-3.5 text-textSub w-5 h-5"></i>
+                                <select id="cpuSelect"
+                                    class="w-full bg-slate-50 border border-slate-200 text-textMain text-lg rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow cursor-pointer hover:bg-slate-100">
+                                    <option value="any">No Preference (Best Value)</option>
+                                    <option value="intel">Intel</option>
+                                    <option value="amd">AMD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- GPU Preference -->
+                        <div class="space-y-4">
+                            <label class="block text-sm font-bold text-textMain uppercase tracking-wide">GPU
+                                Preference</label>
+                            <div class="relative">
+                                <i data-lucide="monitor" class="absolute left-4 top-3.5 text-textSub w-5 h-5"></i>
+                                <select id="gpuSelect"
+                                    class="w-full bg-slate-50 border border-slate-200 text-textMain text-lg rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow cursor-pointer hover:bg-slate-100">
+                                    <option value="any">No Preference (Best Value)</option>
+                                    <option value="nvidia">NVIDIA (GeForce)</option>
+                                    <option value="amd">AMD (Radeon)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="generateBuild()"
+                        class="btn-ripple w-full mt-10 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-5 rounded-xl shadow-lg shadow-indigo-500/30 transform transition active:scale-[0.98] flex items-center justify-center text-xl">
+                        <i data-lucide="cpu" class="mr-3"></i> Generate Valid Build
+                    </button>
+                </div>
+
+                <div id="loader" class="hidden mt-12 text-center">
+                    <div
+                        class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto">
+                    </div>
+                    <p class="text-textSub mt-4 animate-pulse">Running compatibility checks...</p>
+                </div>
+
+                <div id="buildResult" class="hidden mt-12 mb-20">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-2xl font-bold text-textMain">Your Optimized Build</h3>
+                        <button class="text-sm text-primary font-bold flex items-center hover:underline"><i
+                                data-lucide="share-2" class="w-4 h-4 mr-1"></i> Share Build</button>
+                    </div>
+
+                    <div class="space-y-4" id="partsList">
+                    </div>
+
+                    <div class="mt-8 p-5 bg-blue-50 border border-blue-100 rounded-xl flex items-start gap-4">
+                        <i data-lucide="info" class="text-primary flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="text-sm text-blue-800 font-medium">Affiliate Disclosure</p>
+                            <p class="text-xs text-blue-600 mt-1">Prices are estimated market averages. As an Amazon
+                                Associate,
+                                we earn from qualifying purchases at no extra cost to you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Assembly Guide Section -->
+        <section id="learn" class="hidden min-h-screen pt-14 pb-20">
+            <div class="max-w-5xl mx-auto px-4">
+
+                <!-- Main Header -->
+                <div class="text-center mb-16 section-fade">
+                    <span
+                        class="px-3 py-1 rounded-full bg-primary/10 text-primary font-bold tracking-widest uppercase text-[10px] mb-4 inline-block">Master
+                        Class</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-textMain tracking-tight mb-4">The Art of Building
+                    </h2>
+                    <p class="text-textSub text-lg max-w-2xl mx-auto leading-relaxed">
+                        Building a PC is more than just plugging in parts. It's about understanding the machine.
+                        From the humble vacuum tube to the silicon powerhouses of today.
+                    </p>
+                </div>
+
+                <!-- Part 1: Evolution of the Machine (History) -->
+                <div class="mb-20 section-fade">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-900 group">
+                        <!-- 3D Abstract Image -->
+                        <div class="absolute inset-0">
+                            <img src="https://images.unsplash.com/photo-1635326444826-06c8f842767d?q=80&w=2070&auto=format&fit=crop"
+                                alt="Futuristic 3D Computer Render"
+                                class="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-transform duration-1000">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 p-8 md:p-12 mb-80">
+                            <h3 class="text-3xl font-bold text-white mb-6">Brief History of the PC</h3>
+                            <div class="grid md:grid-cols-2 gap-8 text-slate-300 leading-relaxed">
+                                <div>
+                                    <p class="mb-4">
+                                        <strong class="text-teal-400 block mb-1">1946: The Giants.</strong>
+                                        It started with ENIAC. A room-sized calculator weighing 30 tons, using 18,000
+                                        vacuum tubes just to calculate artillery trajectories.
+                                    </p>
+                                    <p>
+                                        <strong class="text-teal-400 block mb-1">1981: The IBM PC.</strong>
+                                        The "Personal Computer" was born. Standardized parts meant you could buy a
+                                        machine and actually fit it on your desk. This set the standard (x86) we still
+                                        use today.
+                                    </p>
+                                </div>
+                                <div>
+                                    <p class="mb-4">
+                                        <strong class="text-teal-400 block mb-1">1990s: The DIY Era.</strong>
+                                        Gamers realized they didn't need pre-builts. 3Dfx Voodoo cards brought 3D
+                                        graphics to the masses. The "Gaming PC" was born in garages and LAN parties.
+                                    </p>
+                                    <p>
+                                        <strong class="text-teal-400 block mb-1">Today: Silicon Art.</strong>
+                                        Now, we build with glass, RGB light, and processors nanometers wide. You are
+                                        continuing a 70-year legacy of engineering.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 2: Component Deep Dive (Text/Icon Based) -->
+                <div class="mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
+                            1</div>
+                        <h3 class="text-2xl font-bold text-textMain">Know Your Hardware</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- CPU -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-blue-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">The CPU</h4>
+                            <p class="text-sm text-textSub">The Central Processing Unit. It does the math. Millions of
+                                calculations per second. It gets hot, so it needs a cooler.</p>
+                        </div>
+
+                        <!-- Mobo -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-purple-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                                <i data-lucide="circuit-board" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">Motherboard</h4>
+                            <p class="text-sm text-textSub">The nervous system. Every part plugs into this. It dictates
+                                what CPU and RAM you can use.</p>
+                        </div>
+
+                        <!-- GPU -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-red-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                                <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">The GPU</h4>
+                            <p class="text-sm text-textSub">The Graphics Processing Unit. For most of you, this is the
+                                most expensive and important part. It draws the pixels.</p>
+                        </div>
+
+                        <!-- RAM -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-green-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center mb-4 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                                <i data-lucide="memory-stick" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">RAM</h4>
+                            <p class="text-sm text-textSub">Random Access Memory. The workspace. More RAM means you can
+                                have more apps open at once without slowing down.</p>
+                        </div>
+
+                        <!-- PSU -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-yellow-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center mb-4 group-hover:bg-yellow-600 group-hover:text-white transition-colors">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">PSU</h4>
+                            <p class="text-sm text-textSub">Power Supply Unit. It takes AC power from the wall and turns
+                                it into clean DC power for your PC. Never cheap out on this.</p>
+                        </div>
+
+                        <!-- Storage -->
+                        <div
+                            class="bg-white p-6 rounded-2xl border border-slate-200 hover:border-teal-200 hover:shadow-xl transition-all group">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                                <i data-lucide="hard-drive" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-textMain mb-2">Storage (NVMe)</h4>
+                            <p class="text-sm text-textSub">Long term memory. We recommend M.2 NVMe drives because they
+                                plug directly into the motherboard. No cables.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part 3: The Assembly Protocol (No Images, Deep Text) -->
+                <div class="mb-20">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-emerald-500/30">
+                            2</div>
+                        <h3 class="text-2xl font-bold text-textMain">The Assembly Protocol</h3>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Step 1 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">1</span>
+                                    Prepare the Motherboard
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>Do this <strong>OUTSIDE</strong> the case. Place the motherboard on top of the
+                                        cardboard box it came in. This is your test bench.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>Install CPU:</strong> Lift the retention arm. Gently drop the CPU
+                                            into the socket. <span class="text-red-500 font-bold">WARNING:</span> Do not
+                                            force it. It only fits one way (match the gold triangle).</li>
+                                        <li><strong>Install RAM:</strong> Push the RAM sticks into the slots labeled A2
+                                            and B2 (usually the 2nd and 4th slots from the CPU) until they click.</li>
+                                        <li><strong>Install NVMe SSD:</strong> Insert the small stick into the M.2 slot
+                                            at a 30-degree angle, then screw it down.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">2</span>
+                                    Install the Cooler
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>The cooler keeps your CPU from melting.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>If you bought an aftermarket cooler, you might need to install a backplate
+                                            on the motherboard first.</li>
+                                        <li><strong>Thermal Paste:</strong> If your cooler doesn't have paste
+                                            pre-applied, put a pea-sized drop in the middle of the CPU.</li>
+                                        <li><strong>Peel the Sticker:</strong> Remove the clear plastic warning sticker
+                                            from the bottom of the cooler block.</li>
+                                        <li>Screw the cooler down in an X-pattern to spread pressure evenly. Plug the
+                                            fan into the <code>CPU_FAN</code> header.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">3</span>
+                                    Case Preparation
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>Get the case ready to receive the motherboard.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>Standoffs:</strong> These are the golden screw risers. Make sure
+                                            they align with the holes on your motherboard. If you miss one, it could
+                                            short your board.</li>
+                                        <li><strong>I/O Shield:</strong> If your motherboard's backplate isn't
+                                            pre-installed, snap the metal rectangle into the back of the case opening.
+                                            Push hard until it clicks.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">4</span>
+                                    Main Assembly
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>The marriage of board and case.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li>Gently lower the motherboard into the case. Align the screw holes with the
+                                            standoffs.</li>
+                                        <li>Screw it down using the screws provided with the case. Finger-tight is fine.
+                                        </li>
+                                        <li><strong>Install PSU:</strong> Slide your power supply into the bottom PSU
+                                            shroud. Screw it in from the back.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">5</span>
+                                    The Wiring (The Hard Part)
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>Route cables through back channels for a clean look.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>24-Pin Power:</strong> The big chunky cable goes to the right side
+                                            of the motherboard.</li>
+                                        <li><strong>CPU Power (EPS):</strong> Usually 8-pin, goes to the top-left
+                                            corner.</li>
+                                        <li><strong>Front Panel (The Boss Fight):</strong> These tiny connectors (Power
+                                            SW, Reset SW, HDD LED) go to the bottom right pins. <span
+                                                class="text-blue-600 font-bold">Consult your motherboard manual for the
+                                                diagram!</span> This is where everyone gets stuck.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-slate-50 rounded-bl-full -mr-8 -mt-8 z-0">
+                            </div>
+                            <div class="relative z-10">
+                                <h4 class="text-xl font-bold text-textMain mb-4 flex items-center gap-3">
+                                    <span
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-white text-sm">6</span>
+                                    Video Card & Boot
+                                </h4>
+                                <div class="pl-11 space-y-4 text-slate-600 leading-relaxed">
+                                    <p>The final touches.</p>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>GPU:</strong> Remove the rear case PCI covers. Slot the GPU into the
+                                            top slot. Click it in. Screw it down.</li>
+                                        <li><strong>Power:</strong> Don't forget to plug the PCIe power cables from the
+                                            PSU into the GPU.</li>
+                                        <li><strong>First Boot:</strong> Plug in power, monitor (into the GPU, not
+                                            motherboard), and keyboard. Press power. Look for the BIOS screen. Success!
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3: The First Boot -->
+                <div class="section-fade">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-500/30">
+                            3</div>
+                        <h3 class="text-2xl font-bold text-textMain">The First Boot (Moment of Truth)</h3>
+                    </div>
+
+                    <div
+                        class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white relative overflow-hidden">
+                        <div class="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h4 class="text-2xl font-bold mb-4">Ready for Launch?</h4>
+                                <p class="text-slate-300 mb-6 font-light">
+                                    If you built it right, pressing power will spin the fans and light up the RGB.
+                                    If the screen comes on, you are now a PC Builder.
+                                </p>
+                                <a href="https://reddit.com/r/buildapc" target="_blank"
+                                    class="inline-block bg-primary hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-blue-500/30 text-center">
+                                    Join the Community
+                                </a>
+                            </div>
+                            <div class="space-y-4">
+                                <div
+                                    class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10">
+                                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                        <i data-lucide="check" class="w-5 h-5"></i>
+                                    </div>
+                                    <span>Switch PSU to "I" (On)</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10">
+                                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                        <i data-lucide="check" class="w-5 h-5"></i>
+                                    </div>
+                                    <span>Plug Monitor into GPU</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-4 bg-white/5 p-4 rounded-xl backdrop-blur-sm border border-white/10">
+                                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center">
+                                        <i data-lucide="check" class="w-5 h-5"></i>
+                                    </div>
+                                    <span>Press Power Button</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Call to Action -->
+                <div class="text-center pb-8 mt-16">
+                    <p class="text-textSub italic">"The details are not the details. They make the design." - Charles
+                        Eames</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="guides" class="hidden min-h-screen pt-14 pb-20">
+            <div class="max-w-7xl mx-auto px-4">
+                <!-- Header -->
+                <div class="text-center mb-16 section-fade">
+                    <span
+                        class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-600 font-bold tracking-widest uppercase text-[10px] mb-4 inline-block">Pro
+                        Verdicts</span>
+                    <h2 class="text-4xl font-black text-textMain tracking-tight mb-4">Elite Component Reviews</h2>
+                    <p class="text-textSub text-lg max-w-2xl mx-auto">
+                        We've scoured Amazon & AliExpress for the highest-rated hardware.
+                        No sponsored fluff—just the parts that actually perform.
+                    </p>
+                </div>
+
+                <!-- Category: Graphics Cards -->
+                <div class="mb-20">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-200">
+                            <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textMain">Graphics Cards (GPU)</h3>
+                            <p class="text-sm text-textSub">The heart of your frame rates.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- GPU Item 1 -->
+                        <div
+                            class="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80"
+                                    alt="RTX 4060 Ti"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">
+                                    AMAZON CHOICE</div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                    <p class="text-white text-xs leading-relaxed italic">"Best efficiency for 1080p
+                                        Ultra gaming in 2024."</p>
+                                </div>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-xl font-bold text-textMain">Gigabyte RTX 4060 Ti</h4>
+                                        <div class="flex items-center gap-1 mt-1 text-yellow-400">
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <span class="text-textSub text-[10px] ml-1 font-bold">(4.9/5 - 4.2k
+                                                Reviews)</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-2xl font-black text-textMain">$389</span>
+                                </div>
+                                <p class="text-sm text-textSub mb-8 leading-relaxed">Incredible power efficiency and
+                                    DLSS 3.0 support make this the perfect upgrade for mainstream builders.</p>
+                                <div class="space-y-3">
+                                    <a href="https://www.amazon.com/s?k=RTX+4060+Ti+Gigabyte" target="_blank"
+                                        class="flex items-center justify-between w-full bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-xl font-bold transition-all transform hover:-translate-y-1 active:scale-95 group/btn">
+                                        <span class="flex items-center gap-2"><i data-lucide="shopping-cart"
+                                                class="w-4 h-4"></i> Buy on Amazon</span>
+                                        <i data-lucide="arrow-right"
+                                            class="w-4 h-4 opacity-0 group-hover/btn:opacity-100 group-hover/btn:translate-x-1 transition-all"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=RTX+4060+Ti+Gigabyte"
+                                        target="_blank"
+                                        class="flex items-center justify-between w-full bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold transition-all transform hover:-translate-y-1 active:scale-95 group/btn">
+                                        <span class="flex items-center gap-2"><i data-lucide="globe"
+                                                class="w-4 h-4"></i> Buy on AliExpress</span>
+                                        <i data-lucide="arrow-right"
+                                            class="w-4 h-4 opacity-0 group-hover/btn:opacity-100 group-hover/btn:translate-x-1 transition-all"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- GPU Item 2 -->
+                        <div
+                            class="bg-white rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 group">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=800&q=80"
+                                    alt="RX 7800 XT"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div
+                                    class="absolute top-4 left-4 bg-emerald-500 text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg">
+                                    BEST VALUE</div>
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                                    <p class="text-white text-xs leading-relaxed italic">"Destroys 1440p gaming for
+                                        under $500."</p>
+                                </div>
+                            </div>
+                            <div class="p-8">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <h4 class="text-xl font-bold text-textMain">AMD Radeon RX 7800 XT</h4>
+                                        <div class="flex items-center gap-1 mt-1 text-yellow-400">
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                            <i data-lucide="star-half" class="w-3 h-3 fill-current"></i>
+                                            <span class="text-textSub text-[10px] ml-1 font-bold">(4.7/5 - 2.8k
+                                                Reviews)</span>
+                                        </div>
+                                    </div>
+                                    <span class="text-2xl font-black text-textMain">$499</span>
+                                </div>
+                                <p class="text-sm text-textSub mb-8 leading-relaxed">16GB of VRAM ensures this card will
+                                    last for years. Best performance-per-dollar ratio on the market.</p>
+                                <div class="space-y-3">
+                                    <a href="https://www.amazon.com/s?k=RX+7800+XT" target="_blank"
+                                        class="flex items-center justify-between w-full bg-slate-900 hover:bg-black text-white px-6 py-3 rounded-xl font-bold transition-all transform hover:-translate-y-1 active:scale-95 group/btn">
+                                        <span class="flex items-center gap-2"><i data-lucide="shopping-cart"
+                                                class="w-4 h-4"></i> Buy on Amazon</span>
+                                        <i data-lucide="arrow-right"
+                                            class="w-4 h-4 opacity-0 group-hover/btn:opacity-100 group-hover/btn:translate-x-1 transition-all"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=RX+7800+XT" target="_blank"
+                                        class="flex items-center justify-between w-full bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold transition-all transform hover:-translate-y-1 active:scale-95 group/btn">
+                                        <span class="flex items-center gap-2"><i data-lucide="globe"
+                                                class="w-4 h-4"></i> Buy on AliExpress</span>
+                                        <i data-lucide="arrow-right"
+                                            class="w-4 h-4 opacity-0 group-hover/btn:opacity-100 group-hover/btn:translate-x-1 transition-all"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Promotion Card -->
+                        <div
+                            class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-8 text-white flex flex-col justify-between shadow-xl shadow-indigo-200 relative overflow-hidden group">
+                            <div
+                                class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000">
+                            </div>
+                            <div class="relative z-10">
+                                <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-6">
+                                    <i data-lucide="zap" class="w-6 h-6 text-yellow-300"></i>
+                                </div>
+                                <h4 class="text-2xl font-black mb-4 leading-tight">Flash Promotions <br> On AliExpress
+                                </h4>
+                                <p class="text-indigo-100 text-sm leading-relaxed mb-8">Grab high-end mechanical
+                                    keyboards and gaming mice for up to 60% off during the choice sale.</p>
+                            </div>
+                            <a href="https://www.aliexpress.com/campaign/wow/gcp/ae/channel/ae/choice/index"
+                                target="_blank"
+                                class="relative z-10 bg-white text-indigo-600 px-6 py-4 rounded-xl font-black text-center border-b-4 border-indigo-100 hover:border-transparent hover:translate-y-1 transition-all">
+                                VIEW ALL DEALS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Core Components -->
+                <div>
+                    <div class="flex items-center gap-4 mb-10">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-indigo-500 text-white flex items-center justify-center shadow-lg shadow-indigo-200">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-textMain">Core PC Components</h3>
+                            <p class="text-sm text-textSub">Engineered for peak performance and stability.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Component 1: CPU -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=400&q=80"
+                                    alt="AMD Ryzen Processor"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">AMD
+                                Ryzen 7 7800X3D</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$369.00</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Ryzen+7+7800X3D" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Ryzen+7+7800X3D"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 2: RAM -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=400&q=80"
+                                    alt="DDR5 Desktop RAM"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Corsair
+                                Vengeance DDR5 32GB</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$114.99</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Corsair+Vengeance+DDR5+32GB" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Corsair+Vengeance+DDR5+32GB"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 3: SSD -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1597872200919-0127a4b09a78?auto=format&fit=crop&w=400&q=80"
+                                    alt="NVMe M.2 SSD"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Samsung
+                                990 Pro 2TB NVMe</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$179.99</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Samsung+990+Pro+2TB" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Samsung+Pro+SSD"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 4: Motherboard -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=400&q=80"
+                                    alt="High End Motherboard"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">ASUS ROG
+                                Strix X670E-E</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$439.99</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=ASUS+ROG+Strix+X670E-E" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=AM5+Motherboard"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 5: PSU -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1555617766-c94804975da3?auto=format&fit=crop&w=400&q=80"
+                                    alt="Desktop PC Power Supply"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Corsair
+                                RM850e Fully Modular</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$119.99</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Corsair+RM850e" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Corsair+850W+PSU"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 6: Case -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=400&q=80"
+                                    alt="White PC Tower Case"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Lian Li
+                                PC-O11 Dynamic</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$149.00</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Lian+Li+O11+Dynamic" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Lian+Li+O11"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 7: Cooler -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80"
+                                    alt="Liquid CPU Cooler"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">NZXT
+                                Kraken Z73 RGB</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$289.00</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=NZXT+Kraken+Z73" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=AIO+Cooler+LCD"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Component 8: Fans -->
+                        <div
+                            class="bg-white rounded-2xl border border-slate-100 p-6 hover:shadow-xl transition-all group tracking-tight flex flex-col h-full">
+                            <div class="h-44 rounded-xl mb-6 overflow-hidden bg-slate-50">
+                                <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?auto=format&fit=crop&w=400&q=80"
+                                    alt="RGB Case Fans"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            </div>
+                            <h5 class="font-bold text-textMain mb-2 group-hover:text-primary transition-colors">Lian Li
+                                UNI Fan SL120 (3pk)</h5>
+                            <div class="flex items-center gap-1 mb-4 text-yellow-400">
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                                <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+                            </div>
+                            <div class="mt-auto flex items-center justify-between pt-4 border-t border-slate-50">
+                                <span class="font-black text-textMain text-lg">$89.99</span>
+                                <div class="flex gap-2">
+                                    <a href="https://www.amazon.com/s?k=Lian+Li+UNI+Fan+SL120" target="_blank"
+                                        rel="noopener noreferrer" title="Buy on Amazon"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center hover:bg-black hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="https://www.aliexpress.com/wholesale?SearchText=Lian+Li+Fans"
+                                        target="_blank" rel="noopener noreferrer" title="Buy on AliExpress"
+                                        class="relative z-10 w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center hover:bg-orange-600 hover:scale-110 transition-all shadow-md">
+                                        <i data-lucide="globe" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="hidden min-h-screen pt-10 pb-20">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="text-center mb-10 section-fade">
+                    <span class="text-primary font-bold tracking-widest uppercase text-xs">My Workbench</span>
+                    <h2 class="text-4xl font-bold text-textMain mt-2">Build History</h2>
+                    <p class="text-textSub mt-2">Your saved configurations and dream machines.</p>
+                </div>
+
+                <div id="historyList" class="grid grid-cols-1 gap-6">
+                    <!-- Builds will leverage here -->
+                    <div class="text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+                        <i data-lucide="ghost" class="w-12 h-12 text-slate-300 mx-auto mb-4"></i>
+                        <h3 class="text-lg font-bold text-slate-400">No spirits here yet.</h3>
+                        <p class="text-sm text-slate-400">Start building to save your history!</p>
+                        <button onclick="showSection('builder')" class="mt-4 text-primary font-bold hover:underline">Go
+                            to Builder</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center">
+            <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleLoginModal()"></div>
+            <div
+                class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md relative z-10 transform transition-all scale-100 animate-fade-in-up">
+                <button onclick="toggleLoginModal()"
+                    class="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+
+                <h2 class="text-2xl font-bold text-textMain mb-2" id="authTitle">Welcome Back</h2>
+                <p class="text-textSub text-sm mb-6" id="authSubtitle">Login to save your builds and track history.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-textMain uppercase mb-1">Email</label>
+                        <input type="email" id="email"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                            placeholder="user@example.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-textMain uppercase mb-1">Password</label>
+                        <input type="password" id="password"
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                            placeholder="••••••••">
+                    </div>
+                    <button onclick="handleAuth()" id="authSubmitBtn"
+                        class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-blue-500/30 mb-4">
+                        Login
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-sm text-textSub">
+                            <span id="authSwitchText">Don't have an account?</span>
+                            <button onclick="toggleAuthMode()" class="text-primary font-bold hover:underline"
+                                id="authSwitchBtn">Sign Up</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <span class="font-bold text-xl tracking-tight text-textMain">PC<span
+                        class="text-primary">Craft</span></span>
+                <p class="text-sm text-textSub mt-2">Empowering builders worldwide.</p>
+            </div>
+            <div class="flex gap-6 text-textSub">
+                <a href="#" class="hover:text-primary transition">Privacy</a>
+                <a href="#" class="hover:text-primary transition">Terms</a>
+                <a href="#" class="hover:text-primary transition">Contact</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-8 text-center text-xs text-slate-400">
+            &copy; 2024 PC Craft. All rights reserved. Amazon Associate Disclaimer applies.
+        </div>
+    </footer>
+
+    <script src="builder.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ඔයා දීපු Firebase Config එක
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwO9Vrr_6ZWHoENtTmkwE7Y0T5wgQwkVU",
+            authDomain: "myawesomesite-a7080.firebaseapp.com",
+            projectId: "myawesomesite-a7080",
+            storageBucket: "myawesomesite-a7080.firebasestorage.app",
+            messagingSenderId: "793959155727",
+            appId: "1:793959155727:web:eb77b0247967aa9b2dbb7a"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // --- Global Functions (HTML එකෙන් call කරන්න පුළුවන් වෙන්න) ---
+        // --- Global Functions (HTML එකෙන් call කරන්න පුළුවන් වෙන්න) ---
+
+        // --- Toast Function ---
+        window.showToast = (message, type = 'success') => {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let icon = 'check-circle';
+            let iconColor = 'text-emerald-500';
+
+            if (type === 'error') {
+                icon = 'alert-circle';
+                iconColor = 'text-red-500';
+            } else if (type === 'info') {
+                icon = 'info';
+                iconColor = 'text-blue-500';
+            }
+
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="${iconColor} bg-slate-50 p-2 rounded-full"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+                <div>
+                    <h4 class="font-bold text-sm text-textMain">${type === 'success' ? 'Success!' : (type === 'error' ? 'Error' : 'Info')}</h4>
+                    <p class="text-xs text-textSub">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Animate In
+            setTimeout(() => toast.classList.add('show'), 100);
+
+            // Animate Out & Remove
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        };
+
+        window.handleAuth = async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('authSubmitBtn');
+
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+
+            try {
+                if (window.isLoginMode) {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    window.showToast("Successfully logged in!", "success");
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                    window.showToast("Account created successfully! Welcome to the family.", "success");
+                }
+                toggleLoginModal();
+                showSection('home');
+            } catch (error) {
+                window.showToast(error.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = window.isLoginMode ? "Login" : "Sign Up";
+            }
+        };
+
+        window.logout = () => {
+            signOut(auth);
+            window.showToast("Logged out successfully.", "info");
+        }
+
+        // --- User ගේ තත්ත්වය නිරීක්ෂණය (Login ද නැද්ද කියලා) ---
+        onAuthStateChanged(auth, (user) => {
+            const userSection = document.getElementById('userSection');
+            const loginBtn = document.getElementById('loginBtn');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+
+            if (user) {
+                userSection.classList.remove('hidden');
+                loginBtn.classList.add('hidden');
+                userNameDisplay.innerText = user.email.split('@')[0];
+                window.currentUser = user;
+                loadHistory(); // Log වුණාම කලින් save කරපු ඒවා ගන්න
+            } else {
+                userSection.classList.add('hidden');
+                loginBtn.classList.remove('hidden');
+                window.currentUser = null;
+            }
+        });
+
+        // --- Build එකක් Save කිරීම ---
+        window.saveBuildToFirebase = async (buildData) => {
+            if (!window.currentUser) {
+                window.showToast("Please login to save your build!", "info");
+                toggleLoginModal();
+                return;
+            }
+
+            try {
+                // Ensure all fields exist
+                const finalData = {
+                    uid: window.currentUser.uid,
+                    budget: buildData.budget || 'Unknown',
+                    useCase: buildData.useCase || 'Unknown',
+                    cpu: buildData.cpu || 'Unknown Processor',
+                    gpu: buildData.gpu || 'Integrated/None',
+                    mobo: buildData.mobo || 'Unknown Mobo',
+                    ram: buildData.ram || 'Unknown RAM',
+                    storage: buildData.storage || 'Unknown Storage',
+                    psu: buildData.psu || 'Unknown PSU',
+                    case: buildData.case || 'Unknown Case',
+                    cooler: buildData.cooler || 'Stock Cooler',
+                    totalCost: buildData.totalCost || 0,
+                    timestamp: new Date()
+                };
+
+                await addDoc(collection(db, "builds"), finalData);
+                window.showToast("Build saved to your history!", "success");
+                loadHistory();
+            } catch (e) {
+                console.error("Error saving: ", e);
+                window.showToast("Failed to save build.", "error");
+            }
+        };
+
+        // --- History එක Load කිරීම ---
+        async function loadHistory() {
+            try {
+                const historyList = document.getElementById('historyList');
+                if (!window.currentUser) return;
+
+                // Simple query to avoid index requirement
+                const q = query(
+                    collection(db, "builds"),
+                    where("uid", "==", window.currentUser.uid)
+                );
+
+                const querySnapshot = await getDocs(q);
+                if (querySnapshot.empty) {
+                    historyList.innerHTML = `
+                        <div class="text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+                            <i data-lucide="ghost" class="w-12 h-12 text-slate-300 mx-auto mb-4"></i>
+                            <h3 class="text-lg font-bold text-slate-400">No spirits here yet.</h3>
+                            <p class="text-sm text-slate-400">Start building to save your history!</p>
+                            <button onclick="showSection('builder')" class="mt-4 text-primary font-bold hover:underline">Go to Builder</button>
+                        </div>`;
+                    lucide.createIcons();
+                    return;
+                }
+
+                // Convert to array and sort client-side
+                let builds = [];
+                querySnapshot.forEach((doc) => {
+                    builds.push({ id: doc.id, ...doc.data() });
+                });
+
+                // Sort by timestamp desc
+                builds.sort((a, b) => {
+                    const timeA = a.timestamp ? a.timestamp.seconds : 0;
+                    const timeB = b.timestamp ? b.timestamp.seconds : 0;
+                    return timeB - timeA;
+                });
+
+                let html = '';
+                builds.forEach((data) => {
+                    const date = data.timestamp ? new Date(data.timestamp.seconds * 1000).toLocaleDateString() : 'Just now';
+
+
+                    // Handle potentially missing fields for older builds
+                    const safeStore = {
+                        cpu: data.cpu || 'Unknown Processor',
+                        gpu: data.gpu || 'Integrated/None',
+                        mobo: data.mobo || 'Not Recorded',
+                        ram: data.ram || 'Not Recorded',
+                        storage: data.storage || 'Not Recorded',
+                        case: data.case || 'Not Recorded',
+                        budget: data.budget || 'N/A',
+                        useCase: data.useCase || 'Custom',
+                        totalCost: data.totalCost || 0
+                    };
+
+                    // Detailed Item
+                    html += `
+                <div class="bg-white rounded-2xl border border-slate-100 shadow-sm mb-6 overflow-hidden animate-fade-in-up group hover:shadow-md transition-all">
+                    <!-- Header -->
+                    <div class="p-6 border-b border-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50/50">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-primary">${safeStore.budget}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-600">${safeStore.useCase}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-textMain">Custom Configuration</h4>
+                            <p class="text-xs text-textSub flex items-center gap-1 mt-1"><i data-lucide="calendar" class="w-3 h-3"></i> ${date}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-2xl font-bold text-textMain">$${safeStore.totalCost}</span>
+                            <span class="text-[10px] text-textSub uppercase tracking-wider">Estimated Total</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Details Grid -->
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="cpu" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Processor</span>
+                                <span class="font-medium text-textMain">${safeStore.cpu}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="monitor-play" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Graphics</span>
+                                <span class="font-medium text-textMain">${safeStore.gpu}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="circuit-board" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Motherboard</span>
+                                <span class="font-medium text-textMain">${safeStore.mobo}</span>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-3">
+                            <i data-lucide="memory-stick" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Memory</span>
+                                <span class="font-medium text-textMain">${safeStore.ram}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="hard-drive" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Storage</span>
+                                <span class="font-medium text-textMain">${safeStore.storage}</span>
+                            </div>
+                        </div>
+                         <div class="flex items-start gap-3">
+                            <i data-lucide="box" class="w-4 h-4 text-slate-400 mt-1"></i>
+                            <div>
+                                <span class="block text-xs text-slate-400 font-bold uppercase">Case</span>
+                                <span class="font-medium text-textMain">${safeStore.case}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+                });
+                historyList.innerHTML = html;
+                lucide.createIcons();
+            } catch (error) {
+                console.error("History Load Error:", error);
+                const list = document.getElementById('historyList');
+                if (list) list.innerHTML = `<p class="text-center text-red-500 py-10">Failed to load history. Please try again.</p>`;
+            }
+        }
+
+        // global access දෙනවා navigation වලට
+        window.showHistory = () => {
+            showSection('history');
+            loadHistory();
+        };
+    </script>
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // --- UI FUNCTIONS GLOBAL ---
+        window.isLoginMode = true;
+
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function toggleAuthMode() {
+            window.isLoginMode = !window.isLoginMode;
+            const title = document.getElementById('authTitle');
+            const sub = document.getElementById('authSubtitle');
+            const btn = document.getElementById('authSubmitBtn');
+            const switchText = document.getElementById('authSwitchText');
+            const switchBtn = document.getElementById('authSwitchBtn');
+
+            if (window.isLoginMode) {
+                title.innerText = "Welcome Back";
+                sub.innerText = "Login to save your builds and track history.";
+                btn.innerText = "Login";
+                switchText.innerText = "Don't have an account?";
+                switchBtn.innerText = "Sign Up";
+            } else {
+                title.innerText = "Create Account";
+                sub.innerText = "Join PC Craft to save your dream builds.";
+                btn.innerText = "Sign Up";
+                switchText.innerText = "Already have an account?";
+                switchBtn.innerText = "Login";
+            }
+        }
+
+        // --- NAVIGATION LOGIC ---
+        function showSection(id) {
+            const sections = ['home', 'builder', 'learn', 'guides', 'history'];
+
+            // Fade out current
+            sections.forEach(sec => {
+                const el = document.getElementById(sec);
+                if (sec === id) {
+                    el.classList.remove('hidden');
+                    // Add fade animation class freshly
+                    el.classList.remove('section-fade');
+                    void el.offsetWidth; // Trigger reflow
+                    el.classList.add('section-fade');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                content.classList.add('block', 'animate-fade-in-up');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // --- ULTRA-PREMIUM 3D PC ANIMATION ---
+        const initThreeJS = () => {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            const container = document.getElementById('canvas-container');
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+
+            // Lighting for Realistic Depth
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            sunLight.position.set(5, 5, 5);
+            scene.add(sunLight);
+
+            const rgbLight1 = new THREE.PointLight(0x2563eb, 3, 8);
+            rgbLight1.position.set(1, 1, 1);
+            scene.add(rgbLight1);
+
+            const rgbLight2 = new THREE.PointLight(0x06b6d4, 3, 8);
+            rgbLight2.position.set(-1, -1, 1);
+            scene.add(rgbLight2);
+
+            const pcGroup = new THREE.Group();
+
+            // Materials
+            const glassMat = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.15,
+                metalness: 0,
+                roughness: 0,
+                transmission: 0.5,
+                thickness: 0.5
+            });
+            const metalMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.8, roughness: 0.2 });
+            const moboMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.3, roughness: 0.8 });
+            const accentMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x2563eb, emissiveIntensity: 0.5 });
+
+            // Case Structure
+            const frameGeo = new THREE.BoxGeometry(2.3, 4.1, 3.9);
+            const frameWire = new THREE.Mesh(frameGeo, new THREE.MeshBasicMaterial({ color: 0x2563eb, wireframe: true, transparent: true, opacity: 0.2 }));
+            pcGroup.add(frameWire);
+
+            const sidePanel = new THREE.Mesh(new THREE.PlaneGeometry(3.7, 3.9), glassMat);
+            sidePanel.position.x = 1.16;
+            sidePanel.rotation.y = Math.PI / 2;
+            pcGroup.add(sidePanel);
+
+            // Internal Components
+            const mobo = new THREE.Mesh(new THREE.BoxGeometry(0.1, 3.4, 3.4), moboMat);
+            mobo.position.x = -0.95;
+            pcGroup.add(mobo);
+
+            // Spinning CPU Cooler
+            const coolerGroup = new THREE.Group();
+            const heatsink = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.8), metalMat);
+            const fanBladeGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.05, 8);
+            const fanBlade = new THREE.Mesh(fanBladeGeo, accentMat);
+            fanBlade.rotation.z = Math.PI / 2;
+            fanBlade.position.x = 0.65;
+            coolerGroup.add(heatsink);
+            coolerGroup.add(fanBlade);
+            coolerGroup.position.set(-0.35, 0.8, 0);
+            pcGroup.add(coolerGroup);
+
+            // RAM with cycling RGB
+            const rams = [];
+            for (let i = 0; i < 4; i++) {
+                const ram = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.3, 1.9), moboMat);
+                const rgbStrip = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.1, 1.91), accentMat);
+                rgbStrip.position.y = 0.6;
+                ram.add(rgbStrip);
+                ram.position.set(-0.7, 0.8, -0.5 + (i * 0.28));
+                pcGroup.add(ram);
+                rams.push(rgbStrip);
+            }
+
+            // High-End GPU
+            const gpu = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.6, 3), metalMat);
+            gpu.position.set(-0.25, -0.3, 0);
+            const gpuGlow = new THREE.Mesh(new THREE.BoxGeometry(1.41, 0.08, 3.01), accentMat);
+            gpuGlow.position.y = 0.2;
+            gpu.add(gpuGlow);
+            pcGroup.add(gpu);
+
+            // PSU Shroud
+            const psu = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.1, 3.8), metalMat);
+            psu.position.y = -1.5;
+            pcGroup.add(psu);
+
+            // Top Fans (Animated)
+            const topFans = [];
+            for (let i = 0; i < 3; i++) {
+                const fanBody = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.1, 16), metalMat);
+                const fanRgb = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.05, 16), accentMat);
+                fanRgb.position.y = 0.05;
+                fanBody.add(fanRgb);
+                fanBody.position.set(0, 1.95, -1.2 + (i * 1.3));
+                pcGroup.add(fanBody);
+                topFans.push(fanRgb);
+            }
+
+            // Particles (Airflow)
+            const particleCount = 100;
+            const particlesGeo = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount * 3; i++) positions[i] = (Math.random() - 0.5) * 4;
+            particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            const particles = new THREE.Points(particlesGeo, new THREE.PointsMaterial({ color: 0x06b6d4, size: 0.03, transparent: true, opacity: 0.4 }));
+            pcGroup.add(particles);
+
+            scene.add(pcGroup);
+            camera.position.set(4, 2, 7);
+            camera.lookAt(0, 0, 0);
+
+            let mouseX = 0, mouseY = 0;
+            document.addEventListener('mousemove', (e) => {
+                mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.01;
+
+                // Rotations
+                pcGroup.rotation.y += 0.002;
+                fanBlade.rotation.x += 0.15;
+                topFans.forEach((f, i) => f.rotation.y += 0.1 + (i * 0.02));
+
+                // Pulsing RGB
+                const intensity = Math.sin(time * 2) * 0.5 + 0.5;
+                rgbLight1.intensity = 2 + intensity * 2;
+                rgbLight2.intensity = 2 + (1 - intensity) * 2;
+                rams.forEach(r => r.material.emissiveIntensity = 0.5 + intensity);
+                gpuGlow.material.emissiveIntensity = 0.5 + (1 - intensity);
+
+                // Particle Flow
+                const pos = particles.geometry.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    pos[i * 3 + 2] += 0.02; // Move forward
+                    if (pos[i * 3 + 2] > 2) pos[i * 3 + 2] = -2;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+
+                // Mouse interaction lerp
+                pcGroup.rotation.x += (mouseY * 0.3 - pcGroup.rotation.x) * 0.05;
+                pcGroup.rotation.y += (mouseX * 0.3 - (pcGroup.rotation.y - time * 0.2)) * 0.01;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                const w = container.clientWidth, h = container.clientHeight;
+                renderer.setSize(w, h);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            });
+        };
+        setTimeout(initThreeJS, 100);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!-- History Section -->
+<section id="history" class="hidden min-h-screen pt-10 pb-20">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="text-center mb-10 section-fade">
+            <span class="text-primary font-bold tracking-widest uppercase text-xs">My Workbench</span>
+            <h2 class="text-4xl font-bold text-textMain mt-2">Build History</h2>
+            <p class="text-textSub mt-2">Your saved configurations and dream machines.</p>
+        </div>
+
+        <div id="historyList" class="grid grid-cols-1 gap-6">
+            <!-- Builds will leverage here -->
+            <div class="text-center py-20 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+                <i data-lucide="ghost" class="w-12 h-12 text-slate-300 mx-auto mb-4"></i>
+                <h3 class="text-lg font-bold text-slate-400">No spirits here yet.</h3>
+                <p class="text-sm text-slate-400">Start building to save your history!</p>
+                <button onclick="showSection('builder')" class="mt-4 text-primary font-bold hover:underline">Go to
+                    Builder</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Login Modal -->
+<div id="loginModal" class="fixed inset-0 z-[60] hidden flex items-center justify-center">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleLoginModal()"></div>
+    <div
+        class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md relative z-10 transform transition-all scale-100 animate-fade-in-up">
+        <button onclick="toggleLoginModal()"
+            class="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <h2 class="text-2xl font-bold text-textMain mb-2" id="authTitle">Welcome Back</h2>
+        <p class="text-textSub text-sm mb-6" id="authSubtitle">Login to save your builds and track history.</p>
+
+        <div class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-textMain uppercase mb-1">Email</label>
+                <input type="email" id="email"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                    placeholder="user@example.com">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-textMain uppercase mb-1">Password</label>
+                <input type="password" id="password"
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+                    placeholder="••••••••">
+            </div>
+            <button onclick="handleAuth()" id="authSubmitBtn"
+                class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-blue-500/30 mb-4">
+                Login
+            </button>
+
+            <div class="text-center">
+                <p class="text-sm text-textSub">
+                    <span id="authSwitchText">Don't have an account?</span>
+                    <button onclick="toggleAuthMode()" class="text-primary font-bold hover:underline"
+                        id="authSwitchBtn">Sign Up</button>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
